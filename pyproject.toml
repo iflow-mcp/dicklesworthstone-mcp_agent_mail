@@ -3,11 +3,11 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "mcp-agent-mail"
+name = "iflow-mcp_dicklesworthstone_mcp-agent-mail"
 version = "0.2.1"
 description = "Coordinated multi-agent messaging and coordination MCP server."
 readme = "README.md"
-requires-python = ">=3.14"
+requires-python = ">=3.13"
 license = { text = "MIT" }
 authors = [
   { name = "mcp-agent-mail maintainers" },
@@ -17,7 +17,7 @@ classifiers = [
   "Intended Audience :: Developers",
   "License :: OSI Approved :: MIT License",
   "Programming Language :: Python :: 3",
-  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.13",
   "Topic :: Software Development :: Libraries",
   "Topic :: Utilities",
   "Typing :: Typed",
@@ -57,6 +57,9 @@ dependencies = [
   "psutil>=6.1.1",
 ]
 
+[project.scripts]
+mcp-agent-mail = "mcp_agent_mail.cli:app"
+
 [project.optional-dependencies]
 postgres = [
   "asyncpg>=0.30.0",
@@ -82,7 +85,7 @@ exclude = ["/.venv", "/.vscode", "/.idea", "/.git", "/__pycache__", "*.py[cod]",
 
 [tool.ruff]
 line-length = 120
-target-version = "py314"
+target-version = "py313"
 
 [tool.ruff.lint]
 select = [
@@ -108,7 +111,7 @@ known-first-party = ["mcp_agent_mail"]
 combine-as-imports = true
 
 [tool.mypy]
-python_version = "3.14"
+python_version = "3.13"
 warn_return_any = true
 warn_unused_configs = true
 disallow_untyped_defs = true
